@@ -110,8 +110,9 @@ def run_llm(system_prompt: str, user_prompt: str) -> str:
 
 def recall_memories(query: str, limit: int = 5):
     try:
-        res = hindsight.recall(bank_id=bank_id, query=query, limit=limit)
-        return getattr(res, "results", res) or []
+        res = hindsight.recall(bank_id=bank_id, query=query)
+        results = getattr(res, "results", res) or []
+        return results[:limit]
     except Exception as e:
         st.error(f"Hindsight recall failed: {e}")
         return []
